@@ -15,8 +15,6 @@ public class BuscaTests extends BaseTest {
         BuscaPage busca = new BuscaPage(driver);
         busca.buscarProduto("camiseta");
 
-        aguardarVisualizacao();
-
         assertEquals(
                 "\"camiseta\"",
                 busca.obterTermoBuscado().toLowerCase()
@@ -32,8 +30,6 @@ public class BuscaTests extends BaseTest {
     void ct010BuscaTermoSemCorrespondenciaDireta() {
         BuscaPage busca = new BuscaPage(driver);
         busca.buscarProduto("produtoautomatizadoinexistente987654");
-
-        aguardarVisualizacao();
 
         assertEquals(
                 "\"produtoautomatizadoinexistente987654\"",
@@ -52,10 +48,8 @@ public class BuscaTests extends BaseTest {
 
         busca.buscarCampoVazio();
 
-        aguardarVisualizacao();
-
         assertTrue(
-                busca.obterUrlAtual().contains("/b?Ntt=")
+                busca.buscaVaziaProcessada()
         );
 
         assertTrue(

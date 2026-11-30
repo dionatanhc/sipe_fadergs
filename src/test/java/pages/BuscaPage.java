@@ -13,16 +13,23 @@ public class BuscaPage extends BasePage {
             By.name("Ntt");
 
     private final By termoBuscado =
-            By.xpath("//h1[.//label[contains(normalize-space(), 'Resultados da busca por:')]]/strong");
+            By.xpath(
+                    "//h1[.//label[contains(" +
+                            "normalize-space()," +
+                            "'Resultados da busca por:')]]/strong"
+            );
 
     private final By cardsProduto =
-            By.cssSelector("[data-product-id][data-sku-id]");
+            By.cssSelector(
+                    "[data-product-id][data-sku-id]"
+            );
 
     private final By primeiroProduto =
-            By.cssSelector("h3.ProductBox_title__x9UGh");
+            By.cssSelector(
+                    "h3.ProductBox_title__x9UGh"
+            );
 
     public void buscarProduto(String termo) {
-
         digitar(campoBusca, termo);
 
         esperarVisivel(campoBusca)
@@ -30,33 +37,35 @@ public class BuscaPage extends BasePage {
     }
 
     public void buscarCampoVazio() {
-
         esperarVisivel(campoBusca)
                 .sendKeys(Keys.ENTER);
     }
 
     public void abrirPrimeiroProduto() {
-
         rolarAte(primeiroProduto);
-
         clicarComJS(primeiroProduto);
     }
 
     public String obterTermoBuscado() {
-
         return esperarVisivel(termoBuscado)
                 .getText();
     }
 
     public boolean possuiProdutos() {
-
         return wait.until(
-                driver -> !driver.findElements(cardsProduto).isEmpty()
+                navegador ->
+                        !navegador
+                                .findElements(cardsProduto)
+                                .isEmpty()
         );
     }
 
-    public String obterUrlAtual() {
-
-        return driver.getCurrentUrl();
+    public boolean buscaVaziaProcessada() {
+        return wait.until(
+                navegador ->
+                        navegador
+                                .getCurrentUrl()
+                                .contains("/b?Ntt=")
+        );
     }
 }

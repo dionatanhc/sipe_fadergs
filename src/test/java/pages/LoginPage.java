@@ -13,13 +13,22 @@ public class LoginPage extends BasePage {
             By.cssSelector("span.user-info");
 
     private final By campoEmail =
-            By.cssSelector("input[name='login'][aria-label='E-mail ou CPF']");
+            By.cssSelector(
+                    "input[name='login']" +
+                            "[aria-label='E-mail ou CPF']"
+            );
 
     private final By campoSenha =
-            By.cssSelector("input[name='password']");
+            By.cssSelector(
+                    "input[name='password']"
+            );
 
     private final By btnLogin =
-            By.xpath("//div[contains(@class,'modal-login__form-action')]//button[normalize-space()='ENTRAR']");
+            By.xpath(
+                    "//div[contains(" +
+                            "@class,'modal-login__form-action')]" +
+                            "//button[normalize-space()='ENTRAR']"
+            );
 
     public void abrirTelaLogin() {
         clicar(btnEntrar);
@@ -42,12 +51,8 @@ public class LoginPage extends BasePage {
         return driver.getCurrentUrl();
     }
 
-    public String obterPagina() {
-        return driver.getPageSource();
-    }
-
     public boolean contemTexto(String texto) {
-        return obterPagina()
+        return driver.getPageSource()
                 .toLowerCase()
                 .contains(texto.toLowerCase());
     }

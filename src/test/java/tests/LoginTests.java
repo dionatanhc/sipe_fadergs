@@ -18,7 +18,6 @@ public class LoginTests extends BaseTest {
         login.informarSenha("Senha123");
         login.clicarLogin();
 
-        aguardarVisualizacao();
         assertTrue(
                 login.contemTexto("tente novamente")
         );
@@ -33,7 +32,6 @@ public class LoginTests extends BaseTest {
         login.informarSenha("");
         login.clicarLogin();
 
-        aguardarVisualizacao();
         assertTrue(
                 login.contemTexto("obrigatório")
         );
@@ -48,7 +46,6 @@ public class LoginTests extends BaseTest {
         login.informarSenha("SenhaFicticia123");
         login.clicarLogin();
 
-        aguardarVisualizacao();
         assertTrue(
                 login.contemTexto("inválida")
         );
@@ -64,7 +61,6 @@ public class LoginTests extends BaseTest {
         login.informarSenha(ConfigReader.get("APP_PASS"));
         login.clicarLogin();
 
-        aguardarVisualizacao();
         assertTrue(
                 login.obterUrlAtual().contains("lojasrenner")
         );

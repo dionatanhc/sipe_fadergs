@@ -15,7 +15,6 @@ public class CadastroTests extends BaseTest {
         cadastro.abrirTelaCadastro();
         cadastro.clicarCadastrar();
 
-        aguardarVisualizacao();
         assertTrue(cadastro.contemTexto("este campo é obrigatório"));
     }
 
@@ -32,7 +31,6 @@ public class CadastroTests extends BaseTest {
         cadastro.clicarRecaptcha();
         cadastro.clicarCadastrar();
 
-        aguardarVisualizacao();
         assertTrue(cadastro.contemTexto("cpf inválido") || cadastro.contemTexto("inválido"));
     }
 
@@ -47,7 +45,6 @@ public class CadastroTests extends BaseTest {
         cadastro.clicarRecaptcha();
         cadastro.clicarCadastrar();
 
-        aguardarVisualizacao();
         assertTrue(cadastro.contemTexto("e-mail inválido") || cadastro.contemTexto("inválido"));
     }
 
@@ -63,7 +60,6 @@ public class CadastroTests extends BaseTest {
         cadastro.clicarRecaptcha();
         cadastro.clicarCadastrar();
 
-        aguardarVisualizacao();
         assertTrue(cadastro.contemTexto("Ao menos 6 caracteres com letras e números"));
     }
 }

@@ -21,8 +21,6 @@ public class RecuperacaoSenhaTests extends BaseTest {
         assertTrue(
                 recuperacao.cpfInvalidoExibido()
         );
-
-        aguardarVisualizacao();
     }
 
     @Test
@@ -38,7 +36,5 @@ public class RecuperacaoSenhaTests extends BaseTest {
         assertTrue(
                 recuperacao.confirmacaoExibida()
         );
-
-        aguardarVisualizacao();
     }
 }

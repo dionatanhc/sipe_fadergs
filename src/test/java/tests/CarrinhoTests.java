@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class CarrinhoTests extends BaseTest {
 
     private void adicionarProdutoBase() {
-
         BuscaPage busca =
                 new BuscaPage(driver);
 
@@ -19,29 +18,18 @@ public class CarrinhoTests extends BaseTest {
 
         busca.buscarProduto("camiseta");
 
-        aguardarVisualizacao();
-
         busca.abrirPrimeiroProduto();
-
-        aguardarVisualizacao();
 
         carrinho.selecionarTamanhoG();
 
-        aguardarVisualizacao();
-
         carrinho.adicionarProduto();
 
-        aguardarVisualizacao();
-
         carrinho.abrirSacola();
-
-        aguardarVisualizacao();
     }
 
     @Test
     @DisplayName("CT015 - Adicionar produto ao carrinho")
     void ct015AdicionarProdutoAoCarrinho() {
-
         adicionarProdutoBase();
 
         assertTrue(
@@ -53,15 +41,12 @@ public class CarrinhoTests extends BaseTest {
     @Test
     @DisplayName("CT016 - Alterar quantidade de produto")
     void ct016AlterarQuantidadeProduto() {
-
         adicionarProdutoBase();
 
         CarrinhoPage carrinho =
                 new CarrinhoPage(driver);
 
         carrinho.aumentarQuantidade();
-
-        aguardarVisualizacao();
 
         assertTrue(
                 driver.getCurrentUrl()
@@ -72,15 +57,12 @@ public class CarrinhoTests extends BaseTest {
     @Test
     @DisplayName("CT017 - Remover produto do carrinho")
     void ct017RemoverProdutoCarrinho() {
-
         adicionarProdutoBase();
 
         CarrinhoPage carrinho =
                 new CarrinhoPage(driver);
 
         carrinho.removerProduto();
-
-        aguardarVisualizacao();
 
         assertTrue(
                 carrinho.carrinhoEstaVazio()
@@ -90,7 +72,6 @@ public class CarrinhoTests extends BaseTest {
     @Test
     @DisplayName("CT018 - Aplicar cupom inválido")
     void ct018AplicarCupomInvalido() {
-
         adicionarProdutoBase();
 
         CarrinhoPage carrinho =
@@ -101,8 +82,6 @@ public class CarrinhoTests extends BaseTest {
         );
 
         carrinho.aplicarCupom();
-
-        aguardarVisualizacao();
 
         assertTrue(
                 carrinho.cupomInvalidoExibido()
