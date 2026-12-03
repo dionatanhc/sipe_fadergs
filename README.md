@@ -1,9 +1,8 @@
-
 # Automação de Testes E2E - Lojas Renner
 
 Projeto de automação de testes funcionais End-to-End (E2E) desenvolvido como estudo de caso para o **Projeto Científico FADERGS**.
 
-A suíte utiliza **Java 21, Selenium WebDriver, JUnit 5, Maven e Page Object Model (POM)** para validar fluxos do e-commerce Lojas Renner diretamente pela interface da aplicação.
+A suíte utiliza **Java 21, Selenium WebDriver, JUnit 5, Maven e Page Object Model (POM)** para validar funcionalidades do e-commerce Lojas Renner por meio da interface real da aplicação.
 
 ## Resultado final
 
@@ -12,8 +11,13 @@ A suíte utiliza **Java 21, Selenium WebDriver, JUnit 5, Maven e Page Object Mod
 20 testes aprovados
 0 falhas
 Taxa de aprovação: 100%
-Tempo de execução: 8 min 33 s
+
+Tempo inicial: 8 min 33 s
+Melhor tempo otimizado: 1 min 53 s
+Redução aproximada: 78%
 ```
+
+A otimização reduziu significativamente o tempo de execução, mantendo os 20 casos de teste independentes e aprovados.
 
 ---
 
@@ -26,7 +30,7 @@ Funcionalidades cobertas:
 - Login
 - Cadastro
 - Busca de produtos
-- Filtros
+- Filtros de pesquisa
 - Carrinho de compras
 - Recuperação de senha
 
@@ -42,7 +46,7 @@ Funcionalidades cobertas:
 | Maven | - | Gerenciamento de dependências |
 | Maven Surefire Plugin | 3.5.3 | Execução da suíte |
 | dotenv-java | 3.0.0 | Variáveis de ambiente |
-| Google Chrome | - | Navegador utilizado |
+| Google Chrome | 158 durante as execuções registradas | Navegador utilizado |
 | IntelliJ IDEA | - | Desenvolvimento e execução |
 | Git / GitHub | - | Versionamento |
 | Page Object Model | - | Organização da automação |
@@ -51,49 +55,57 @@ Funcionalidades cobertas:
 
 ## Arquitetura
 
-O projeto utiliza **Page Object Model (POM)**, separando os casos de teste dos seletores e das ações realizadas na interface.
+O projeto utiliza o padrão **Page Object Model (POM)**, separando os casos de teste dos seletores e das ações realizadas na interface.
 
 ```text
-src/test/java/
-├── base/
-│   └── BaseTest.java
-├── pages/
-│   ├── BasePage.java
-│   ├── LoginPage.java
-│   ├── CadastroPage.java
-│   ├── BuscaPage.java
-│   ├── FiltroPage.java
-│   ├── CarrinhoPage.java
-│   └── RecuperacaoSenhaPage.java
-├── tests/
-│   ├── LoginTests.java
-│   ├── CadastroTests.java
-│   ├── BuscaTests.java
-│   ├── FiltroTests.java
-│   ├── CarrinhoTests.java
-│   └── RecuperacaoSenhaTests.java
-└── utils/
-    ├── ConfigReader.java
-    └── DriverFactory.java
+src/test/
+├── java/
+│   ├── base/
+│   │   ├── BaseTest.java
+│   │   └── BasePage.java
+│   ├── pages/
+│   │   ├── LoginPage.java
+│   │   ├── CadastroPage.java
+│   │   ├── BuscaPage.java
+│   │   ├── FiltroPage.java
+│   │   ├── CarrinhoPage.java
+│   │   └── RecuperacaoSenhaPage.java
+│   ├── tests/
+│   │   ├── LoginTests.java
+│   │   ├── CadastroTests.java
+│   │   ├── BuscaTests.java
+│   │   ├── FiltroTests.java
+│   │   ├── CarrinhoTests.java
+│   │   └── RecuperacaoSenhaTests.java
+│   └── utils/
+│       ├── ConfigReader.java
+│       └── DriverFactory.java
+└── resources/
+    └── junit-platform.properties
 ```
 
-Principais responsabilidades:
+### Principais responsabilidades
 
-- **BaseTest:** abertura e encerramento do navegador.
-- **BasePage:** operações comuns como espera, clique, digitação e rolagem.
-- **Pages:** seletores e ações de cada funcionalidade.
-- **Tests:** cenários, dados utilizados e validações.
-- **DriverFactory:** criação e configuração do ChromeDriver.
-- **ConfigReader:** leitura das variáveis do arquivo `.env`.
+- **BaseTest:** controla a inicialização do navegador, a preparação de cada teste, a limpeza de estado e o encerramento da sessão.
+- **BasePage:** centraliza operações comuns como espera, clique, digitação e rolagem.
+- **Pages:** armazenam os seletores e as ações de cada funcionalidade.
+- **Tests:** definem os cenários, entradas e validações.
+- **DriverFactory:** cria e configura o ChromeDriver.
+- **ConfigReader:** lê as variáveis do arquivo `.env`.
+- **junit-platform.properties:** configura a execução paralela das classes de teste.
 
-Para o cenário de login válido:
+### Variáveis de ambiente
+
+O cenário de login válido utiliza:
 
 ```env
 APP_USER=usuario
 APP_PASS=senha
 ```
 
-O arquivo `.env` não é versionado.
+As credenciais são externalizadas para facilitar a configuração e evitar o armazenamento de senhas no código-fonte.
+
+O arquivo `.env` não deve ser versionado.
 
 ---
 
@@ -107,7 +119,44 @@ Foram aplicadas técnicas de teste funcional de caixa-preta, incluindo:
 - combinação de condições;
 - transição de estados.
 
-Como a automação utiliza uma aplicação pública real, foram evitadas operações como pagamento real, bypass de CAPTCHA, OTP, acesso a e-mail e alteração efetiva de senha.
+Os testes foram desenvolvidos considerando o comportamento real da aplicação e suas restrições de segurança.
+
+Por utilizar um ambiente público de produção, foram evitadas operações como pagamento real, bypass de CAPTCHA, OTP, acesso a e-mail e alteração efetiva de senha.
+
+---
+
+## Classificação dos Testes
+
+A suíte é composta principalmente por **testes funcionais End-to-End (E2E) de caixa-preta**.
+
+| Tipo de teste | Aplicação no projeto |
+|---|---|
+| **Funcional** | Verifica o comportamento de funcionalidades como login, cadastro, busca, filtros e carrinho. |
+| **End-to-End (E2E)** | Simula fluxos realizados pelo usuário, interagindo com a interface real da aplicação. |
+| **Caixa-preta** | Analisa entradas e resultados sem depender do conhecimento do código interno da Renner. |
+| **Positivo** | Verifica comportamentos esperados com entradas aceitas, como buscar `camiseta`. |
+| **Negativo** | Verifica o tratamento de entradas inválidas, como CPF incorreto, senha fraca e cupom inválido. |
+| **Regressão** | Permite executar novamente os cenários após alterações para verificar se comportamentos anteriormente aprovados continuam funcionando. |
+
+### Testes de regressão
+
+Os 20 casos também podem ser utilizados como uma **suíte de regressão**.
+
+Durante o desenvolvimento, após alterações em seletores, sincronização e configuração da automação, os testes foram executados novamente para verificar se continuavam funcionando.
+
+Esse processo foi importante principalmente durante as otimizações de desempenho, quando o tempo total foi reduzido sem remover funcionalidades dos cenários.
+
+### Testes unitários e de integração
+
+Embora não sejam o foco desta implementação, esses níveis de teste também são importantes na Qualidade de Software.
+
+| Tipo | O que verifica |
+|---|---|
+| **Unitário** | Uma pequena unidade do código, como um método ou classe, de maneira isolada. |
+| **Integração** | A comunicação entre componentes, módulos, serviços ou APIs. |
+| **End-to-End** | O funcionamento de um fluxo completo pela perspectiva do usuário. |
+
+Neste projeto, não foram implementadas suítes unitárias ou de integração separadas. O foco foi a validação funcional pela interface web.
 
 ---
 
@@ -146,6 +195,7 @@ Como a automação utiliza uma aplicação pública real, foram evitadas operaç
 - Tela de login disponível.
 
 **Entrada**
+
 ```text
 Login: emailinvalido
 Senha: Senha123
@@ -179,6 +229,7 @@ A tentativa foi rejeitada e a aplicação apresentou orientação para tentar no
 - E-mail preenchido.
 
 **Entrada**
+
 ```text
 E-mail: teste@email.com
 Senha: vazio
@@ -212,6 +263,7 @@ A aplicação apresentou a validação de campo obrigatório.
 - Tela de login disponível.
 
 **Entrada**
+
 ```text
 E-mail: usuario.ficticio@teste.com
 Senha: SenhaFicticia123
@@ -235,8 +287,8 @@ A aplicação informou que as credenciais eram inválidas.
 
 1. Acessar o site das Lojas Renner.
 2. Abrir a tela de login.
-3. Informar usuário válido carregado do arquivo .env.
-4. Informar senha válida carregada do arquivo .env.
+3. Informar usuário válido carregado do arquivo `.env`.
+4. Informar senha válida carregada do arquivo `.env`.
 5. Clicar em ENTRAR.
 6. Validar o processamento da autenticação.
 
@@ -260,7 +312,7 @@ O fluxo foi processado e a aplicação permaneceu no domínio esperado das Lojas
 
 ### Evidência
 
-![Testes de Login](docs/evidencias/login-testes.png)
+![Testes de Login](docs/evidencias/login-testes.png?v=2)
 
 ---
 
@@ -315,6 +367,7 @@ este campo é obrigatório
 - Formulário de cadastro aberto.
 
 **Entrada**
+
 ```text
 CPF: 11111111111
 ```
@@ -346,6 +399,7 @@ A aplicação apresentou a validação de CPF inválido.
 - Formulário de cadastro aberto.
 
 **Entrada**
+
 ```text
 emailsemarroba.com
 ```
@@ -378,6 +432,7 @@ A aplicação apresentou a validação de formato inválido.
 - Formulário de cadastro aberto.
 
 **Entrada**
+
 ```text
 Senha: 123
 ```
@@ -398,7 +453,7 @@ Ao menos 6 caracteres com letras e números
 
 ### Evidência
 
-![Testes de Cadastro](docs/evidencias/cadastro-testes.png)
+![Testes de Cadastro](docs/evidencias/cadastro-testes.png?v=2)
 
 ---
 
@@ -419,6 +474,7 @@ Ao menos 6 caracteres com letras e números
 - Campo de busca disponível.
 
 **Entrada**
+
 ```text
 camiseta
 ```
@@ -449,6 +505,7 @@ A aplicação processou a busca, apresentou o termo pesquisado e retornou produt
 - Campo de busca disponível.
 
 **Entrada**
+
 ```text
 produtoautomatizadoinexistente987654
 ```
@@ -502,7 +559,7 @@ e apresentou uma listagem de produtos.
 
 ### Evidência
 
-![Testes de Busca](docs/evidencias/busca-testes.png)
+![Testes de Busca](docs/evidencias/busca-testes.png?v=2)
 
 ---
 
@@ -532,6 +589,7 @@ camiseta
 - Painel de filtros disponível.
 
 **Ação**
+
 ```text
 FILTRAR E ORDENAR
 → Gênero
@@ -567,6 +625,7 @@ O filtro foi processado e a aplicação apresentou produtos após a atualizaçã
 - Painel de filtros disponível.
 
 **Filtros**
+
 ```text
 Gênero: Masculino
 Tamanho: G
@@ -598,6 +657,7 @@ A combinação de gênero e tamanho foi processada e a listagem apresentou produ
 - Filtros `Masculino` e `G` previamente aplicados.
 
 **Ação**
+
 ```text
 Reabrir filtros
 → LIMPAR FILTROS
@@ -615,7 +675,7 @@ Os filtros foram removidos e a listagem voltou a ser apresentada sem os critéri
 
 ### Evidência
 
-![Testes de Filtros](docs/evidencias/filtro-testes.png)
+![Testes de Filtros](docs/evidencias/filtro-testes.png?v=2)
 
 ---
 
@@ -641,6 +701,7 @@ Os testes utilizam um produto encontrado pela busca de `camiseta`, selecionando 
 - Tamanho selecionável.
 
 **Ação**
+
 ```text
 Buscar produto
 → abrir produto
@@ -736,6 +797,7 @@ Sua sacola está vazia
 - Campo de cupom disponível.
 
 **Entrada**
+
 ```text
 RENNER2026
 ```
@@ -756,7 +818,7 @@ Cupom de desconto inválido
 
 ### Evidência
 
-![Testes de Carrinho](docs/evidencias/carrinho-testes.png)
+![Testes de Carrinho](docs/evidencias/carrinho-testes.png?v=2)
 
 ---
 
@@ -775,13 +837,8 @@ O fluxo identificado na aplicação utiliza CPF para iniciar a recuperação. A 
 5. Verificar a mensagem retornada.
 
 **Pré-condições**
-- Usuário não autenticado.
-- Funcionalidade `Esqueci minha senha` disponível.
-
-**Entrada**
-```text
-000.000.000-00
-```
+- Usu0
+``
 
 **Resultado obtido**
 
@@ -806,8 +863,6 @@ CPF inválido!
 - Usuário não autenticado.
 - Funcionalidade de recuperação de senha disponível.
 
-**Entrada**
-
 **Resultado esperado**
 
 O sistema deve processar a solicitação e apresentar o próximo estado do fluxo.
@@ -824,35 +879,159 @@ A automação é encerrada nessa etapa.
 
 ### Evidência
 
-![Testes de Recuperação de Senha](docs/evidencias/recuperacao-senha-testes.png)
+![Testes de Recuperação de Senha](docs/evidencias/recuperacao-senha-testes.png?v=2)
 
 ---
 
 # Resultados e Discussão
 
-A execução completa da suíte apresentou:
+A suíte foi concluída com **20 casos de teste aprovados**, abrangendo seis funcionalidades do e-commerce Lojas Renner.
+
+Além da validação funcional, foram realizadas otimizações para reduzir o tempo de execução sem transformar os testes em um fluxo dependente.
+
+## Otimização do tempo de execução
+
+A primeira versão da suíte levava aproximadamente **8 minutos e 33 segundos**.
+
+Durante o desenvolvimento, foram realizadas três melhorias principais:
+
+1. Remoção das esperas fixas de 5 segundos.
+2. Reutilização do navegador dentro de cada classe de teste.
+3. Execução paralela controlada entre classes.
+
+### Comparação dos resultados
+
+| Configuração | Tempo registrado | Resultado |
+|---|---:|---|
+| Versão inicial | 8min33s | 20/20 ✅ |
+| Sem esperas fixas | ~6min | 20/20 ✅ |
+| Navegador reutilizado por classe | 4min24s | 20/20 ✅ |
+| Paralelismo 3 com limite de pool | **1min53s** | **20/20 ✅** |
+
+A melhor execução registrada foi de **1min53s**, representando uma redução aproximada de **78% no tempo total** em relação à versão inicial.
+
+O resultado foi alcançado mantendo os casos de teste independentes, reutilizando o navegador dentro de cada classe e permitindo a execução simultânea de até três classes.
+
+Como o tempo pode variar conforme o ambiente e a resposta da aplicação, **1min53s representa a melhor execução registrada, não um tempo fixo garantido**.
+### Sincronização
+
+Inicialmente, alguns testes utilizavam esperas fixas de 5 segundos para aguardar a atualização da interface.
+
+Essas chamadas foram removidas, priorizando condições reais de carregamento por meio de `WebDriverWait` e `ExpectedConditions`.
+
+Assim, a automação continua quando o elemento ou estado necessário está disponível, sem aguardar obrigatoriamente um tempo fixo.
+
+### Reutilização do navegador
+
+A configuração inicial criava uma nova instância do Chrome para cada CT.
+
+Após a otimização, o navegador passou a ser reutilizado dentro de cada classe de teste.
+
+O funcionamento atual é:
 
 ```text
-20 testes executados
-20 testes aprovados
-0 falhas
-Tempo: 8 min 33 s
-Taxa de aprovação: 100%
+@BeforeAll
+→ inicia o navegador
+
+@BeforeEach
+→ prepara o ambiente do CT
+
+@Test
+→ executa o caso de teste
+
+@AfterEach
+→ limpa o estado do navegador
+
+@AfterAll
+→ encerra o navegador
 ```
 
-### Evidência da execução completa
+Entre os testes, são removidos cookies e dados de `localStorage` e `sessionStorage`.
+
+Essa limpeza reduz a possibilidade de um cenário interferir no seguinte, embora o compartilhamento do navegador não ofereça exatamente o mesmo isolamento de uma sessão completamente nova.
+
+### Execução paralela
+
+O JUnit 5 foi configurado para executar até três classes de teste simultaneamente, mantendo os métodos de cada classe sequenciais.
+
+Configuração utilizada no arquivo `junit-platform.properties`:
+
+```properties
+junit.jupiter.execution.parallel.enabled=true
+junit.jupiter.execution.parallel.mode.default=same_thread
+junit.jupiter.execution.parallel.mode.classes.default=concurrent
+junit.jupiter.execution.parallel.config.strategy=fixed
+junit.jupiter.execution.parallel.config.fixed.parallelism=3
+junit.jupiter.execution.parallel.config.fixed.max-pool-size=3
+```
+
+Com essa configuração:
+
+- até três classes podem executar simultaneamente;
+- os testes de uma mesma classe continuam sequenciais;
+- cada classe utiliza seu próprio navegador;
+- os casos de teste permanecem independentes e podem ser executados individualmente;
+- o pool de execução fica limitado a três threads.
+
+Essa configuração apresentou o melhor resultado registrado, concluindo os **20 casos de teste em 1min53s**, sem falhas.
+
+---
+
+## Resultados observados
+
+Além da aprovação dos 20 cenários, os testes permitiram identificar comportamentos importantes da aplicação.
+
+### Busca por termo artificial
+
+Mesmo utilizando um termo criado propositalmente para não corresponder diretamente a nenhum produto, a aplicação apresentou produtos na listagem.
+
+Isso demonstra que a busca pode apresentar resultados alternativos mesmo sem correspondência direta com o texto informado.
+
+### Busca com campo vazio
+
+O sistema aceitou uma pesquisa com zero caracteres e apresentou uma listagem de produtos.
+
+A aplicação navegou para:
+
+```text
+/b?Ntt=
+```
+
+sem apresentar erro técnico.
+
+### Filtros
+
+Foram validados:
+
+- aplicação de filtro individual;
+- combinação de gênero e tamanho;
+- remoção dos critérios selecionados.
+
+### Recuperação de senha
+
+Foi identificado que o fluxo utiliza CPF.
+
+Quando o CPF é aceito pelo formulário, a aplicação apresenta uma mensagem sobre o possível envio de um link por e-mail, sem confirmar se existe uma conta associada.
+
+Esse comportamento evita revelar diretamente quais CPFs possuem cadastro.
+
+### Estabilidade da automação
+
+Durante o desenvolvimento, algumas execuções apresentaram falhas intermitentes quando o Chrome era minimizado.
+
+Os mesmos testes passaram sem alteração de código quando executados mantendo o navegador aberto e maximizado.
+
+Também foram observadas variações de tempo entre execuções com a mesma configuração de paralelismo.
+
+Esses resultados demonstram que testes E2E podem ser influenciados por fatores como carregamento da página, sincronização, rede, recursos do computador e comportamento dinâmico da aplicação.
+
+---
+
+## Evidência da execução completa
 
 ![Execução dos 20 testes](docs/evidencias/execucao-20-testes.png)
 
-Além da aprovação dos 20 cenários, alguns resultados observados foram importantes:
-
-- **Busca por termo artificial:** mesmo sem correspondência direta, a aplicação apresentou produtos.
-- **Busca vazia:** o sistema aceitou zero caracteres e retornou uma listagem.
-- **Filtros:** foram validados filtro individual, combinação de critérios e remoção dos filtros.
-- **Recuperação de senha:** a aplicação utiliza CPF e não confirma se existe uma conta correspondente, evitando expor essa informação.
-- **Estado do navegador:** com o Chrome minimizado ocorreram falhas por tempo de espera. Sem alteração no código, a execução com o navegador aberto e maximizado concluiu os 20 testes com sucesso.
-
-Os resultados mostram que testes E2E em aplicações reais podem ser influenciados tanto pelo comportamento da funcionalidade quanto pelo carregamento da página, elementos dinâmicos e condições do navegador.
+A evidência apresenta a execução consolidada dos 20 casos de teste aprovados, demonstrando o funcionamento da suíte após as otimizações de desempenho.
 
 ---
 
@@ -860,11 +1039,15 @@ Os resultados mostram que testes E2E em aplicações reais podem ser influenciad
 
 ### IntelliJ IDEA
 
+Para executar a suíte completa:
+
 ```text
 src/test/java
 → tests
 → Run 'Tests in tests'
 ```
+
+Também é possível executar individualmente qualquer classe ou CT.
 
 ### Maven
 
@@ -878,10 +1061,13 @@ mvn test
 
 ## Observações
 
-- A execução final foi realizada com o Chrome maximizado e sem interação manual.
+- A suíte possui 20 casos de teste independentes.
+- O navegador é reutilizado dentro de cada classe, com limpeza de estado entre os CTs.
+- A execução paralela ocorre entre classes, mantendo os métodos de cada classe sequenciais.
 - O projeto não implementa bypass do reCAPTCHA.
 - O aviso `Unable to find CDP implementation matching 158` não impediu a conclusão dos testes.
-- Como os testes utilizam a aplicação real, alterações no site, catálogo, DOM, navegador ou tempo de resposta podem afetar futuras execuções.
+- Como os testes utilizam uma aplicação real, alterações no site, catálogo, DOM, navegador ou tempo de resposta podem afetar futuras execuções.
+- A taxa de aprovação de 100% refere-se aos 20 cenários definidos, não à cobertura total da aplicação.
 
 ---
 
@@ -890,5 +1076,3 @@ mvn test
 **Dionatan Henrique Santos de Castro**
 
 Projeto desenvolvido para o **Projeto Científico FADERGS**.
-
-[Repositório no GitHub](https://github.com/dionatanhc/sipe_fadergs)
